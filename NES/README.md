@@ -8,6 +8,7 @@ Here you'll find the Rainbow mapper documentation for the NES and 6502 library f
 | [mapper-registers.s](mapper-registers.s)                   | Rainbow mapper registers                    |
 | [bootrom.md](bootrom.md)                                   | Rainbow BootROM documentation               |
 | [rainbow-patch-format.md](rainbow-patch-format.md)         | Rainbow patch file format                   |
+| [rainbow-file-system-format.md](rainbow-patch-format.md)   | Rainbow file system image format            |
 | [prg-rom-self-flashing.md](prg-rom-self-flashing.md)       | Rainbow PRG-ROM self-flashing documentation |
 | [chr-rom-self-flashing.md](chr-rom-self-flashing.md)       | Rainbow CHR-ROM self-flashing documentation |
 | [rainbow-net.md](../rainbow-net.md)                        | Rainbow Net Wi-Fi protocol documentation    |

@@ -8,7 +8,7 @@ Rainbow file system images conventionally use the `.fs` filename extension:
 An image consists of the following sections, in order:
 
 - one 9-byte image header
-- zero or more file or empty-folder entries
+- zero or more file or folder entries
 - one 1-byte end marker
 
 Writers must not append data after the end marker.
@@ -25,7 +25,7 @@ The 9-byte image header has the following format:
 
 Each entry begins with a two-byte marker identifying its type. Entries may appear in any order before the end marker.
 
-Internal paths are stored in each entry rather than in separate directory tables. A file path implicitly defines all its parent folders. Explicit folder entries are therefore only required to preserve empty folders.
+Internal paths are stored in each entry rather than in separate directory tables. A file path implicitly defines all its parent folders. Explicit folder entries are therefore only required to preserve empty folders, but a folder entry may also have child entries.
 
 ### File entry
 
@@ -46,14 +46,14 @@ The file entry format is:
 
 Zero-length files are valid and contain no data bytes after their path. The maximum file-data length is 2,147,483,647 bytes.
 
-### Empty-folder entry
+### Folder entry
 
-An empty-folder entry consists of:
+A folder entry consists of:
 
 - a 2-byte folder marker
 - a length-prefixed internal path
 
-The empty-folder entry format is:
+The folder entry format is:
 
 - bytes 0-1: constant `$44 $3E` (`D>`)
 - byte 2: internal path length in bytes
@@ -112,3 +112,4 @@ Readers must reject an image when:
 - two entries conflict at the same internal location
 - a file is used as a parent path
 - the final `$FF` marker is missing
+- data is present after the final `$FF` marker

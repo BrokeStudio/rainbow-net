@@ -7,7 +7,7 @@ Rainbow file system images conventionally use the `.fs` filename extension:
 
 An image consists of the following sections, in order:
 
-- one 8-byte image header
+- one 9-byte image header
 - zero or more file or empty-folder entries
 - one 1-byte end marker
 
@@ -15,10 +15,11 @@ Writers must not append data after the end marker.
 
 ## Image header
 
-The 8-byte image header has the following format:
+The 9-byte image header has the following format:
 
 - bytes 0-6: constant `$52 $4E $42 $57 $46 $53 $1A` (`RNBWFS` followed by the MS-DOS end-of-file byte)
 - byte 7: image format version, only version 0 is currently supported
+- byte 8: target (0: ESP flash, 1: SD card)
 
 ## Entries
 
@@ -43,7 +44,7 @@ The file entry format is:
 - bytes 7-?: internal path
 - following bytes: exactly the declared number of raw file-data bytes
 
-Zero-length files are valid and contain no data bytes after their path.
+Zero-length files are valid and contain no data bytes after their path. The maximum file-data length is 2,147,483,647 bytes.
 
 ### Empty-folder entry
 
@@ -70,21 +71,20 @@ Every internal path:
 - must not contain empty components
 - must contain one or more path components
 - must fit in the one-byte path-length field
-- is limited to 247 bytes
-- must use the 8.3 format for every component
+- is limited to 120 bytes, including the initial slash and separators
+- has no separate depth limit
 
-Each 8.3 path component contains:
+Each path component:
 
-- a base name from 1 through 8 characters
-- optionally, one `.` followed by an extension from 1 through 3 characters
+- is 1 to 19 bytes, including any extension
+- contains ASCII characters only
+- may contain only ASCII letters, digits, `_`, `-` and `.`
+- must not be `.` or `..`
+- must not end with `.`
 
-Valid name characters are ASCII letters, digits and:
+Extensions are optional and have no separate length limit.
 
-```text
-$ % ' - _ @ ~ ` ! ( ) { } ^ # &
-```
-
-Entry names are compared without ASCII case sensitivity. An image must not contain two entries with equivalent names below the same parent, and a file must not be used as a parent folder.
+Name case is preserved. File names are case-sensitive on the ESP flash and case-insensitive on the SD card. An image must not contain entries that resolve to the same location on the target file system, and a file must not be used as a parent directory.
 
 Examples of valid paths:
 
@@ -98,7 +98,7 @@ Examples of valid paths:
 
 The entry sequence ends with one byte containing `$FF`.
 
-The end marker is mandatory, including for an empty image. An empty image is therefore exactly 9 bytes long: the 8-byte header followed by $FF.
+The end marker is mandatory, including for an empty image. An empty image is therefore exactly 10 bytes long: the 9-byte header followed by $FF.
 
 ## Validation
 
@@ -108,7 +108,7 @@ Readers must reject an image when:
 - the version is unsupported
 - an entry marker is unknown
 - an entry or its data is truncated
-- an internal path is empty, malformed, too long or not in 8.3 format
+- an internal path or one of its components violates the path and name rules above
 - two entries conflict at the same internal location
 - a file is used as a parent path
 - the final `$FF` marker is missing

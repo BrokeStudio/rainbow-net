@@ -124,7 +124,7 @@ Second reason is because Kevin Hanley from KHAN games is working on a game calle
 
 A message is what is send to or received from the ESP and always have the same format, following these rules:
 
-- First byte is the message length (number of bytes following this first byte, minimum is 1, maximum is 255, _can't be 0_).
+- First byte is the message length (number of bytes following this first byte, minimum is 1, maximum is 255, _can't be 0_). A complete message is therefore limited to 256 bytes.
 - Second byte is the command (see [Commands to the ESP](#Commands-to-the-ESP) and [Commands from the ESP](#Commands-from-the-ESP)).
 - Following bytes are the parameters/data for the command.
 
@@ -1459,8 +1459,8 @@ If the request is asynchronous, then the command doesn't return anything.
 
 **Notes:**
 
-- 0xFE (-2) is returned if the scan failed
-- any positive value (including 0) corresponds to the number of networks found
+- 0xFE (-2) is returned if the scan failed.
+- any positive value (including 0) corresponds to the number of networks found.
 
 [Back to command list](#Commands-overview)
 
@@ -1485,9 +1485,9 @@ This command returns the result of the last scan.
 
 **Notes:**
 
-- 0xFF (-1) is returned if the scan is still running
-- 0xFE (-2) is returned if the scan failed
-- any positive value (including 0) corresponds to the number of networks found
+- 0xFF (-1) is returned if the scan is still running.
+- 0xFE (-2) is returned if the scan failed.
+- any positive value (including 0) corresponds to the number of networks found.
 
 [Back to command list](#Commands-overview)
 
@@ -1685,9 +1685,21 @@ Files management can be a bit tricky.
 They can be accessed in **auto mode** or in **manual mode**.
 
 - **auto mode** allows you to use predefined folders and files using simple IDs
-- **manual mode** allows you to use real path and file names; please note that each directory or file name must use the short filename (8.3) format
+- **manual mode** allows you to use absolute paths and file names
 
 **Auto mode** is recommended since it makes messages shorter and easier to read, however **manual mode** can be useful in specific situations.
+
+Manual names and paths follow these rules:
+
+- Each file or directory name is 1 to 19 bytes, including any extension. Names are ASCII and may contain only `A-Z`, `a-z`, `0-9`, `_`, `-` and `.`.
+- Extensions are optional and have no separate length limit. Empty names, `.` and `..` are invalid, and a name must not end with `.`.
+- Paths are absolute, begin at `/` and use `/` as the separator. A complete path is limited to 120 bytes, including the initial slash and all separators.
+- Empty components and a trailing slash are invalid, except that `/` is valid. There is no separate depth limit.
+- The firmware validates paths strictly. It does not truncate, clean or normalize them.
+- Case is preserved. ESP flash is case-sensitive; SD card is case-insensitive.
+- The maximum file size is 2,147,483,647 bytes.
+
+Entries with non-conforming names created outside Rainbow, such as System Volume Information on external storage, may remain visible in the web application, but their management actions are disabled. FILE_GET_LIST omits these entries, and binary file commands reject their paths.
 
 ### File paths
 
@@ -1735,11 +1747,11 @@ Using **manual mode**:
 
 | Byte | Description                      | Example |
 | ---- | -------------------------------- | ------- |
-| 3    | File string length (maximum 247) | `13`    |
-| 4    | File string                      | `p`     |
-| 5    | ...                              | `a`     |
-| 6    | ...                              | `t`     |
-| 7    | ...                              | `h`     |
+| 3    | File string length (maximum 120) | `13`    |
+| 4    | File string                      | `/`     |
+| 5    | ...                              | `d`     |
+| 6    | ...                              | `i`     |
+| 7    | ...                              | `r`     |
 | 8    | ...                              | `/`     |
 | 9    | ...                              | `f`     |
 | 10   | ...                              | `i`     |
@@ -1802,11 +1814,11 @@ If file is opened in **manual mode**:
 
 | Byte | Description                      | Example |
 | ---- | -------------------------------- | ------- |
-| 4    | File string length (maximum 247) | `13`    |
-| 5    | File string                      | `p`     |
-| 6    | ...                              | `a`     |
-| 7    | ...                              | `t`     |
-| 8    | ...                              | `h`     |
+| 4    | File string length (maximum 120) | `13`    |
+| 5    | File string                      | `/`     |
+| 6    | ...                              | `d`     |
+| 7    | ...                              | `i`     |
+| 8    | ...                              | `r`     |
 | 9    | ...                              | `/`     |
 | 10   | ...                              | `f`     |
 | 11   | ...                              | `i`     |
@@ -1846,11 +1858,11 @@ Using **manual mode**:
 
 | Byte | Description                      | Example |
 | ---- | -------------------------------- | ------- |
-| 3    | File string length (maximum 247) | `13`    |
-| 4    | File string                      | `p`     |
-| 5    | ...                              | `a`     |
-| 6    | ...                              | `t`     |
-| 7    | ...                              | `h`     |
+| 3    | File string length (maximum 120) | `13`    |
+| 4    | File string                      | `/`     |
+| 5    | ...                              | `d`     |
+| 6    | ...                              | `i`     |
+| 7    | ...                              | `r`     |
 | 8    | ...                              | `/`     |
 | 9    | ...                              | `f`     |
 | 10   | ...                              | `i`     |
@@ -1897,11 +1909,11 @@ Using **manual mode**:
 
 | Byte | Description                      | Example |
 | ---- | -------------------------------- | ------- |
-| 3    | File string length (maximum 247) | `13`    |
-| 4    | File string                      | `p`     |
-| 5    | ...                              | `a`     |
-| 6    | ...                              | `t`     |
-| 7    | ...                              | `h`     |
+| 3    | File string length (maximum 120) | `13`    |
+| 4    | File string                      | `/`     |
+| 5    | ...                              | `d`     |
+| 6    | ...                              | `i`     |
+| 7    | ...                              | `r`     |
 | 8    | ...                              | `/`     |
 | 9    | ...                              | `f`     |
 | 10   | ...                              | `i`     |
@@ -2040,10 +2052,10 @@ Using **manual mode**:
 | Byte | Description        | Example |
 | ---- | ------------------ | ------- |
 | 3    | Path string length | `4`     |
-| 4    | Path string        | `p`     |
-| 5    | ...                | `a`     |
-| 6    | ...                | `t`     |
-| 7    | ...                | `h`     |
+| 4    | Path string        | `/`     |
+| 5    | Path string        | `d`     |
+| 6    | Path string        | `i`     |
+| 7    | Path string        | `r`     |
 
 [Back to command list](#Commands-overview)
 
@@ -2085,18 +2097,18 @@ Using **manual mode**:
 | ---- | -------------------------------------------------------------------- | ------- |
 | 3    | Item type(s) to return (0: files / 1: paths / 2: both)               | `2`     |
 | 4    | Path string length                                                   | `4`     |
-| 5    | Path string                                                          | `p`     |
-| 6    | ...                                                                  | `a`     |
-| 7    | ...                                                                  | `t`     |
-| 8    | ...                                                                  | `h`     |
+| 5    | Path string                                                          | `/`     |
+| 6    | Path string                                                          | `d`     |
+| 7    | Path string                                                          | `i`     |
+| 8    | Path string                                                          | `r`     |
 |      | _**next bytes are required if you want to use a pagination system**_ |         |
 | 9    | Page size (number of files per page)                                 | `9`     |
 | 10   | Current page (0 indexed)                                             | `1`     |
 
 **Notes:**
 
-- _path string_ leading and trailing `/` are not mandatory
-- _page size_ is capped to 64 in auto mode and 19 in manual mode
+- _path string_ must be absolute; a trailing `/` is invalid except for the root path `/`.
+- _page size_ is capped to 64 in auto mode and 12 in manual mode.
 
 **Returns:**
 
@@ -2143,7 +2155,7 @@ Using **manual mode**:
 **Notes:**
 
 - If bit 7 of the item string length is set, then it's a folder.
-- The maximum number of returned items is 19 because of the message length limitation.
+- The maximum number of returned items is 64 in auto mode and 12 in manual mode.
 
 [Back to command list](#Commands-overview)
 
@@ -2249,22 +2261,20 @@ Using **manual mode**:
 
 | Byte | Description                      | Example |
 | ---- | -------------------------------- | ------- |
-| 3    | File string length (maximum 247) | `15`    |
-| 4    | File string                      | `f`     |
-| 5    | ...                              | `o`     |
-| 6    | ...                              | `l`     |
-| 7    | ...                              | `d`     |
-| 8    | ...                              | `e`     |
-| 9    | ...                              | `r`     |
-| 10   | ...                              | `/`     |
-| 11   | ...                              | `f`     |
-| 12   | ...                              | `i`     |
-| 13   | ...                              | `l`     |
+| 3    | File string length (maximum 120) | `13`    |
+| 4    | File string                      | `/`     |
+| 5    | ...                              | `d`     |
+| 6    | ...                              | `i`     |
+| 7    | ...                              | `r`     |
+| 8    | ...                              | `/`     |
+| 9    | ...                              | `f`     |
+| 10   | ...                              | `i`     |
+| 11   | ...                              | `l`     |
+| 12   | ...                              | `e`     |
+| 13   | ...                              | `.`     |
 | 14   | ...                              | `e`     |
-| 15   | ...                              | `.`     |
-| 16   | ...                              | `e`     |
-| 17   | ...                              | `x`     |
-| 18   | ...                              | `t`     |
+| 15   | ...                              | `x`     |
+| 16   | ...                              | `t`     |
 
 **Returns:**
 
@@ -2335,11 +2345,11 @@ Using **manual mode**:
 
 | Byte | Description                      | Example |
 | ---- | -------------------------------- | ------- |
-| 26   | File string length (maximum 247) | `13`    |
-| 27   | File string (destination)        | `p`     |
-| 28   | ...                              | `a`     |
-| 29   | ...                              | `t`     |
-| 30   | ...                              | `h`     |
+| 26   | File string length (maximum 120) | `13`    |
+| 27   | File string (destination)        | `/`     |
+| 28   | ...                              | `d`     |
+| 29   | ...                              | `i`     |
+| 30   | ...                              | `r`     |
 | 31   | ...                              | `/`     |
 | 32   | ...                              | `f`     |
 | 33   | ...                              | `i`     |

@@ -166,15 +166,15 @@ To restore the card with Rufus:
 | 10 / 0x0A | [WIFI_GET_SSID](#WIFI_GET_SSID)                                   | Get Wi-Fi network SSID                                                                |
 | 11 / 0x0B | [WIFI_GET_IP_ADDRESS](#WIFI_GET_IP_ADDRESS)                       | Get Wi-Fi IP address                                                                  |
 | 59 / 0x3B | [WIFI_GET_MAC_ADDRESS](#WIFI_GET_MAC_ADDRESS)                     | Get Wi-Fi mac address                                                                 |
-| 12 / 0x0C | [WIFI_GET_CONFIG](#WIFI_GET_CONFIG)                               | Get Wi-Fi / Access Point / Web Server config                                          |
-| 13 / 0x0D | [WIFI_SET_CONFIG](#WIFI_SET_CONFIG)                               | Set Wi-Fi / Access Point / Web Server config                                          |
+| 12 / 0x0C | [WIFI_GET_CONFIG](#WIFI_GET_CONFIG)                               | Get Wi-Fi / access point / web server config                                          |
+| 13 / 0x0D | [WIFI_SET_CONFIG](#WIFI_SET_CONFIG)                               | Set Wi-Fi / access point / web server config                                          |
 | 60 / 0x3C | [WIFI_CONNECT](#WIFI_CONNECT)                                     | Connect to Wi-Fi if possible                                                          |
 |           |                                                                   | **PING CMDS**                                                                         |
 | 61 / 0x3D | [PING_START](#PING_START)                                         | Start pinging passed hostname                                                         |
 | 62 / 0x3E | [PING_GET_RESULT](#PING_GET_RESULT)                               | Get ping results                                                                      |
 |           |                                                                   | **ACCESS POINT CMDS**                                                                 |
-| 14 / 0x0E | [AP_GET_SSID](#AP_GET_SSID)                                       | Get Access Point network SSID                                                         |
-| 15 / 0x0F | [AP_GET_IP_ADDRESS](#AP_GET_IP_ADDRESS)                           | Get Access Point IP address                                                           |
+| 14 / 0x0E | [AP_GET_SSID](#AP_GET_SSID)                                       | Get access point network SSID                                                         |
+| 15 / 0x0F | [AP_GET_IP_ADDRESS](#AP_GET_IP_ADDRESS)                           | Get access point IP address                                                           |
 |           |                                                                   | **RND CMDS**                                                                          |
 | 16 / 0x10 | [RND_GET_BYTE](#RND_GET_BYTE)                                     | Get random byte                                                                       |
 | 17 / 0x11 | [RND_GET_BYTE_RANGE](#RND_GET_BYTE_RANGE)                         | Get random byte between custom min/max                                                |
@@ -236,10 +236,10 @@ To restore the card with Rufus:
 | 3 / 0x03  | [ESP_FACTORY_RESET](#ESP_FACTORY_RESET)                                       | Return result code (see command for details)            |
 |           |                                                                               | **WIFI CMDS**                                           |
 | 4 / 0x04  | [WIFI_STATUS](#WIFI_GET_STATUS)                                               | Return Wi-Fi connection status                          |
-| 5 / 0x05  | SSID ([WIFI](#WIFI_GET_SSID)/[AP](#AP_GET_SSID))                              | Return Wi-Fi / Access Point SSID                        |
-| 6 / 0x06  | IP_ADDRESS ([WIFI](#WIFI_GET_IP_ADDRESS)/[AP](#AP_GET_IP_ADDRESS))            | Return Wi-Fi / Access Point IP address                  |
+| 5 / 0x05  | SSID ([WIFI](#WIFI_GET_SSID)/[AP](#AP_GET_SSID))                              | Return Wi-Fi / access point SSID                        |
+| 6 / 0x06  | IP_ADDRESS ([WIFI](#WIFI_GET_IP_ADDRESS)/[AP](#AP_GET_IP_ADDRESS))            | Return Wi-Fi / access point IP address                  |
 | 28 / 0x1C | [MAC_ADDRESS](#WIFI_GET_MAC_ADDRESS)                                          | Return Wi-Fi mac address                                |
-| 7 / 0x07  | [WIFI_CONFIG](#WIFI_GET_CONFIG)                                               | Return Wi-Fi station / Access Point / Web Server status |
+| 7 / 0x07  | [WIFI_CONFIG](#WIFI_GET_CONFIG)                                               | Return Wi-Fi station / access point / web server status |
 |           |                                                                               | **PING CMDS**                                           |
 | 29 / 0x1D | [PING_STATUS](#PING_START)                                                    | Return ping status                                      |
 | 30 / 0x1E | [PING_RESULT](#PING_GET_RESULT)                                               | Return ping result                                      |
@@ -286,7 +286,7 @@ The ESP will only answer when ready, so once you sent the message, just wait for
 | ---- | ----------------------------------------------- | ----------- |
 | 0    | Length of the message (excluding this byte)     | `2`         |
 | 1    | Command ID (see commands from ESP)              | `READY`     |
-| 2    | Access Point Config                             | `%zzzzzzzs` |
+| 2    | Access point config                             | `%zzzzzzzs` |
 |      | s: SD card is present (0: no / 1: yes)          |             |
 |      | z: reserved for future use, must be set to zero |             |
 
@@ -691,7 +691,7 @@ This command returns the Wi-Fi station status.
 | ---- | ------------------------------------------------ | ------------- |
 | 0    | Length of the message (excluding this byte)      | `2`           |
 | 1    | Command ID (see commands from ESP)               | `WIFI_CONFIG` |
-| 2    | Access Point Config                              | `%zzzzzwas`   |
+| 2    | Access point config                              | `%zzzzzwas`   |
 |      | s: Wi-Fi station status (0: disable / 1: enable) |               |
 |      | a: access point status (0: disable / 1: enable)  |               |
 |      | w: web server status (0: disable / 1: enable)    |               |
@@ -703,13 +703,13 @@ This command returns the Wi-Fi station status.
 
 ### WIFI_SET_CONFIG
 
-This command sets the Wi-Fi Station, Access Point and Web Server configuration / status.
+This command sets the Wi-Fi station, access point and web server configuration / status.
 
 | Byte | Description                                      | Example           |
 | ---- | ------------------------------------------------ | ----------------- |
 | 0    | Length of the message (excluding this byte)      | `2`               |
 | 1    | Command ID (see commands to ESP)                 | `WIFI_SET_CONFIG` |
-| 2    | Access Point Config                              | `%zzzzzwas`       |
+| 2    | Access point config                              | `%zzzzzwas`       |
 |      | s: Wi-Fi station status (0: disable / 1: enable) |                   |
 |      | a: access point status (0: disable / 1: enable)  |                   |
 |      | w: web server status (0: disable / 1: enable)    |                   |
@@ -842,19 +842,19 @@ This command asks the aceess point SSID.
 
 **Returns:**
 
-| Byte | Description                                                  | Example |
-| ---- | ------------------------------------------------------------ | ------- |
-| 0    | Length of the message (excluding this byte; 1 to 34)         | `9`     |
-| 1    | Command ID (see commands from ESP)                           | `SSID`  |
-|      | _**the next bytes are returned only if Wi-Fi is connected**_ |         |
-| 2    | SSID string length (max 32)                                  | `7`     |
-| 3    | SSID string                                                  | `M`     |
-| 4    | ...                                                          | `Y`     |
-| 5    | ...                                                          | `_`     |
-| 6    | ...                                                          | `S`     |
-| 7    | ...                                                          | `S`     |
-| 8    | ...                                                          | `I`     |
-| 9    | ...                                                          | `D`     |
+| Byte | Description                                                          | Example |
+| ---- | -------------------------------------------------------------------- | ------- |
+| 0    | Length of the message (excluding this byte; 1 to 34)                 | `9`     |
+| 1    | Command ID (see commands from ESP)                                   | `SSID`  |
+|      | _**the next bytes are returned only if the access point is active**_ |         |
+| 2    | SSID string length (max 32)                                          | `7`     |
+| 3    | SSID string                                                          | `M`     |
+| 4    | ...                                                                  | `Y`     |
+| 5    | ...                                                                  | `_`     |
+| 6    | ...                                                                  | `S`     |
+| 7    | ...                                                                  | `S`     |
+| 8    | ...                                                                  | `I`     |
+| 9    | ...                                                                  | `D`     |
 
 [Back to command list](#Commands-overview)
 
@@ -862,7 +862,7 @@ This command asks the aceess point SSID.
 
 ### AP_GET_IP_ADDRESS
 
-This command asks for the access point IP address (if access point is active).  
+This command asks for the access point IP address (if the access point is active).  
 Returned message will use string format if the output format value is not provided or if provided value is different than 0 or 1.
 
 | Byte    | Description                                                              | Example             |
@@ -874,35 +874,35 @@ Returned message will use string format if the output format value is not provid
 
 **Returns (string mode):**
 
-| Byte | Description                                                      | Example      |
-| ---- | ---------------------------------------------------------------- | ------------ |
-| 0    | Length of the message (excluding this byte)                      | `1` or more  |
-| 1    | Command ID (see commands from ESP)                               | `IP_ADDRESS` |
-|      | _**the next bytes are returned only if Access Point is active**_ |              |
-| 2    | IP address string length                                         | `11`         |
-| 3    | IP address string                                                | `1`          |
-| 4    | ...                                                              | `9`          |
-| 5    | ...                                                              | `2`          |
-| 6    | ...                                                              | `.`          |
-| 7    | ...                                                              | `1`          |
-| 8    | ...                                                              | `6`          |
-| 9    | ...                                                              | `8`          |
-| 10   | ...                                                              | `.`          |
-| 11   | ...                                                              | `4`          |
-| 12   | ...                                                              | `.`          |
-| 13   | ...                                                              | `1`          |
+| Byte | Description                                                          | Example      |
+| ---- | -------------------------------------------------------------------- | ------------ |
+| 0    | Length of the message (excluding this byte)                          | `1` or more  |
+| 1    | Command ID (see commands from ESP)                                   | `IP_ADDRESS` |
+|      | _**the next bytes are returned only if the access point is active**_ |              |
+| 2    | IP address string length                                             | `11`         |
+| 3    | IP address string                                                    | `1`          |
+| 4    | ...                                                                  | `9`          |
+| 5    | ...                                                                  | `2`          |
+| 6    | ...                                                                  | `.`          |
+| 7    | ...                                                                  | `1`          |
+| 8    | ...                                                                  | `6`          |
+| 9    | ...                                                                  | `8`          |
+| 10   | ...                                                                  | `.`          |
+| 11   | ...                                                                  | `4`          |
+| 12   | ...                                                                  | `.`          |
+| 13   | ...                                                                  | `1`          |
 
 **Returns (bytes mode):**
 
-| Byte | Description                                                      | Example      |
-| ---- | ---------------------------------------------------------------- | ------------ |
-| 0    | Length of the message (excluding this byte)                      | `1` or `5`   |
-| 1    | Command ID (see commands from ESP)                               | `IP_ADDRESS` |
-|      | _**the next bytes are returned only if Access Point is active**_ |              |
-| 2    | IP address high byte                                             | `0xC0`       |
-| 3    | ...                                                              | `0xA8`       |
-| 4    | ...                                                              | `0x04`       |
-| 5    | IP address low byte                                              | `0x01`       |
+| Byte | Description                                                          | Example      |
+| ---- | -------------------------------------------------------------------- | ------------ |
+| 0    | Length of the message (excluding this byte)                          | `1` or `5`   |
+| 1    | Command ID (see commands from ESP)                                   | `IP_ADDRESS` |
+|      | _**the next bytes are returned only if the access point is active**_ |              |
+| 2    | IP address high byte                                                 | `0xC0`       |
+| 3    | ...                                                                  | `0xA8`       |
+| 4    | ...                                                                  | `0x04`       |
+| 5    | IP address low byte                                                  | `0x01`       |
 
 [Back to command list](#Commands-overview)
 

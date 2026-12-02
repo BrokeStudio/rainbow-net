@@ -58,22 +58,23 @@ The BootROM reports the update result using one of the following codes:
 | `0x01` | Flash timeout. The PRG-ROM or CHR-ROM did not complete a flash operation in time.                                   |
 | `0x02` | Missing or incomplete data. A file read returned fewer bytes than expected. The file may be truncated or corrupted. |
 | `0x03` | Unknown file format. The selected file is neither a supported NES ROM nor a Rainbow patch file.                     |
+| `0x04` | Received response type doesn't match the expected response type                                                     |
 |        | **NES ROM ERRORS**                                                                                                  |
-| `0x04` | Unsupported iNES format. Only NES 2.0 ROM files are supported.                                                      |
-| `0x05` | NES ROM trainers are not supported.                                                                                 |
-| `0x06` | The NES 2.0 exponent-multiplier notation used for the PRG-ROM size is not supported.                                |
-| `0x07` | The NES 2.0 exponent-multiplier notation used for the CHR-ROM size is not supported.                                |
-| `0x08` | The PRG-ROM size is not a multiple of 64 KiB.                                                                       |
-| `0x09` | The CHR-ROM size is not a multiple of 64 KiB.                                                                       |
-| `0x0A` | The PRG-ROM is larger than the detected PRG flash memory. The absolute maximum supported size is 8 MiB.             |
-| `0x0B` | The CHR-ROM is larger than the detected CHR flash memory. The absolute maximum supported size is 8 MiB.             |
-| `0x0C` | The NES ROM contains neither PRG-ROM nor CHR-ROM data.                                                              |
+| `0x05` | Unsupported iNES format. Only NES 2.0 ROM files are supported.                                                      |
+| `0x06` | NES ROM trainers are not supported.                                                                                 |
+| `0x07` | The NES 2.0 exponent-multiplier notation used for the PRG-ROM size is not supported.                                |
+| `0x08` | The NES 2.0 exponent-multiplier notation used for the CHR-ROM size is not supported.                                |
+| `0x09` | The PRG-ROM size is not a multiple of 64 KiB.                                                                       |
+| `0x0A` | The CHR-ROM size is not a multiple of 64 KiB.                                                                       |
+| `0x0B` | The PRG-ROM is larger than the detected PRG flash memory. The absolute maximum supported size is 8 MiB.             |
+| `0x0C` | The CHR-ROM is larger than the detected CHR flash memory. The absolute maximum supported size is 8 MiB.             |
+| `0x0D` | The NES ROM contains neither PRG-ROM nor CHR-ROM data.                                                              |
 |        | **PATCH FILE ERRORS**                                                                                               |
-| `0x0D` | Unsupported Rainbow patch file version.                                                                             |
-| `0x0E` | The Rainbow patch file declares zero sector blocks.                                                                 |
-| `0x0F` | Invalid patch destination. A sector block must target either PRG-ROM (`0`) or CHR-ROM (`1`).                        |
-| `0x10` | The PRG-ROM sector index is outside the detected PRG flash memory range.                                            |
-| `0x11` | The CHR-ROM sector index is outside the detected CHR flash memory range.                                            |
+| `0x0E` | Unsupported Rainbow patch file version.                                                                             |
+| `0x0F` | The Rainbow patch file declares zero sector blocks.                                                                 |
+| `0x10` | Invalid patch destination. A sector block must target either PRG-ROM (`0`) or CHR-ROM (`1`).                        |
+| `0x11` | The PRG-ROM sector index is outside the detected PRG flash memory range.                                            |
+| `0x12` | The CHR-ROM sector index is outside the detected CHR flash memory range.                                            |
 | `0xFF` | Unknown error. The returned error code is not recognized by the BootROM.                                            |
 
 ## Factory reset

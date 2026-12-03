@@ -18,6 +18,17 @@ The first one is because when I was learning Verilog and was playing with my CPL
 
 Second reason is because Kevin Hanley from KHAN games is working on a game called Unicorn for the NES, which is based on an old BBS game called Legend of the Red Dragon, and therefore needs a connection to the outside world to be played online. This project would be a great opportunity to help him, and as everyone knows, Unicorns love Rainbows :)
 
+## Games using Rainbow
+
+Rainbow is already being used by games with very different technical requirements:
+
+| Game                                                                               | Status         | Rainbow usage                                                                                                            |
+| ---------------------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| [Super Tilt Bro.](https://www.homebrew-factory.com/nes/47-super-tilt-bro-nes.html) | Released       | Uses Rainbow Net primarily for online multiplayer on real NES hardware, with limited use of the mapper's other features. |
+| [Tactus](https://zeta0134.itch.io/tactus)                                          | In development | Does not use Wi-Fi, but makes extensive use of the Rainbow mapper's features.                                            |
+
+Other projects using Rainbow are currently in development and will be added here when they are ready to be announced.
+
 ## Documentation
 
 This repository contains the Rainbow Net protocol specification and platform-specific Rainbow mapper documentation.

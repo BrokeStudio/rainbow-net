@@ -1,7 +1,7 @@
 # Rainbow mapper documentation
 
 Rainbow or RNBW is a cartridge board intended for homebrew releases with its own unique mapper assigned to iNES Mapper 682.  
-The cartridge was initially designed with Wi-Fi capabilities in mind (Rainbow NET protocol), but can also be used without it.  
+The cartridge was initially designed with Wi-Fi capabilities in mind (Rainbow Net protocol), but can also be used without it.  
 The board and mapper were designed by Broke Studio which also manufactures the cartridges.
 
 # Overview
@@ -12,14 +12,14 @@ The board and mapper were designed by Broke Studio which also manufactures the c
 - 5 PRG-ROM banking modes
 - 2 PRG-RAM banking modes
 - 5 CHR-ROM/CHR-RAM banking modes
-- 8K of FPGA-RAM
+- 8 KiB of FPGA-RAM
   - first 4K are shared between CPU and PPU so it can be updated during rendering and used as nametables or pattern tables or extended tiles/attributes tables or as general purpose PRG-RAM
   - next 2K can be used as general purpose PRG-RAM
   - last 2K are used to communicate with the Wi-Fi chip and can also be used as general purpose PRG-RAM
-- Up to 8MiB PRG-ROM
-- Up to 8MiB CHR-ROM
-- 32K, 128K or 256K of PRG-RAM
-- 32K, 128K or 256K of CHR-RAM
+- Up to 8 MiB PRG-ROM
+- Up to 8 MiB CHR-ROM
+- 32 KiB, 128 KiB or 256 KiB of PRG-RAM
+- 32 KiB, 128 KiB or 256 KiB of CHR-RAM
 - Self-flashable PRG-ROM
 - Self-flashable CHR-ROM
 - Scanline counter
@@ -55,7 +55,7 @@ The EverDrive ports have the following limitations compared with the Rainbow car
 | -------------------------------- | ------------- | ------------------------------- |
 | Maximum PRG-ROM size             | 512 KiB       | 7936 KiB                        |
 | Maximum CHR size                 | 512 KiB       | 8176 KiB                        |
-| Maximum PRG-RAM size             | 128 KiB       | 256K                            |
+| Maximum PRG-RAM size             | 128 KiB       | 256 KiB                         |
 | Simultaneous CHR-ROM and CHR-RAM | Not supported | Not supported                   |
 | CHR mode 4 (512-byte banks)      | Not supported | Supported                       |
 | Window Split fine Y scroll       | Not supported | Supported                       |
@@ -77,77 +77,77 @@ The Rainbow mapper provides:
 
 ## PRG-ROM mode 0
 
-- CPU \$8000-\$FFFF: 32 KB switchable PRG-ROM/PRG-RAM bank
+- CPU \$8000-\$FFFF: 32K switchable PRG-ROM/PRG-RAM bank
 
 ## PRG-ROM mode 1
 
-- CPU \$8000-\$BFFF: 16 KB switchable PRG-ROM/PRG-RAM bank
-- CPU \$C000-\$FFFF: 16 KB switchable PRG-ROM/PRG-RAM bank
+- CPU \$8000-\$BFFF: 16K switchable PRG-ROM/PRG-RAM bank
+- CPU \$C000-\$FFFF: 16K switchable PRG-ROM/PRG-RAM bank
 
 ## PRG-ROM mode 2
 
-- CPU \$8000-\$BFFF: 16 KB switchable PRG-ROM/PRG-RAM bank
-- CPU \$C000-\$DFFF: 8 KB switchable PRG-ROM/PRG-RAM bank
-- CPU \$E000-\$FFFF: 8 KB switchable PRG-ROM/PRG-RAM bank
+- CPU \$8000-\$BFFF: 16K switchable PRG-ROM/PRG-RAM bank
+- CPU \$C000-\$DFFF: 8K switchable PRG-ROM/PRG-RAM bank
+- CPU \$E000-\$FFFF: 8K switchable PRG-ROM/PRG-RAM bank
 
 ## PRG-ROM mode 3
 
-- CPU \$8000-\$9FFF: 8 KB switchable PRG-ROM/PRG-RAM bank
-- CPU \$A000-\$BFFF: 8 KB switchable PRG-ROM/PRG-RAM bank
-- CPU \$C000-\$DFFF: 8 KB switchable PRG-ROM/PRG-RAM bank
-- CPU \$E000-\$FFFF: 8 KB switchable PRG-ROM/PRG-RAM bank
+- CPU \$8000-\$9FFF: 8K switchable PRG-ROM/PRG-RAM bank
+- CPU \$A000-\$BFFF: 8K switchable PRG-ROM/PRG-RAM bank
+- CPU \$C000-\$DFFF: 8K switchable PRG-ROM/PRG-RAM bank
+- CPU \$E000-\$FFFF: 8K switchable PRG-ROM/PRG-RAM bank
 
 ## PRG-ROM mode 4
 
-- CPU \$8000-\$8FFF: 4 KB switchable PRG-ROM/PRG-RAM bank
-- CPU \$9000-\$9FFF: 4 KB switchable PRG-ROM/PRG-RAM bank
-- CPU \$A000-\$AFFF: 4 KB switchable PRG-ROM/PRG-RAM bank
-- CPU \$B000-\$BFFF: 4 KB switchable PRG-ROM/PRG-RAM bank
-- CPU \$C000-\$CFFF: 4 KB switchable PRG-ROM/PRG-RAM bank
-- CPU \$D000-\$DFFF: 4 KB switchable PRG-ROM/PRG-RAM bank
-- CPU \$E000-\$EFFF: 4 KB switchable PRG-ROM/PRG-RAM bank
-- CPU \$F000-\$FFFF: 4 KB switchable PRG-ROM/PRG-RAM bank
+- CPU \$8000-\$8FFF: 4K switchable PRG-ROM/PRG-RAM bank
+- CPU \$9000-\$9FFF: 4K switchable PRG-ROM/PRG-RAM bank
+- CPU \$A000-\$AFFF: 4K switchable PRG-ROM/PRG-RAM bank
+- CPU \$B000-\$BFFF: 4K switchable PRG-ROM/PRG-RAM bank
+- CPU \$C000-\$CFFF: 4K switchable PRG-ROM/PRG-RAM bank
+- CPU \$D000-\$DFFF: 4K switchable PRG-ROM/PRG-RAM bank
+- CPU \$E000-\$EFFF: 4K switchable PRG-ROM/PRG-RAM bank
+- CPU \$F000-\$FFFF: 4K switchable PRG-ROM/PRG-RAM bank
 
 ## PRG-RAM mode 0
 
-- CPU \$6000-\$7FFF: 8 KB switchable PRG-RAM/PRG-ROM/FPGA-RAM bank
+- CPU \$6000-\$7FFF: 8K switchable PRG-RAM/PRG-ROM/FPGA-RAM bank
 
 ## PRG-RAM mode 1
 
-- CPU \$6000-\$6FFF: 4 KB switchable PRG-RAM/ROM/FPGA-RAM bank
-- CPU \$7000-\$7FFF: 4 KB switchable PRG-RAM/ROM/FPGA-RAM bank
+- CPU \$6000-\$6FFF: 4K switchable PRG-RAM/ROM/FPGA-RAM bank
+- CPU \$7000-\$7FFF: 4K switchable PRG-RAM/ROM/FPGA-RAM bank
 
 ## FPGA-RAM
 
-- CPU \$4800-\$4FFF: last 2KB of the FPGA-RAM
-- CPU \$5000-\$5FFF: 4KB switchable FPGA-RAM bank
+- CPU \$4800-\$4FFF: last 2K of the FPGA-RAM
+- CPU \$5000-\$5FFF: 4K switchable FPGA-RAM bank
 
 ## CHR mode 0
 
-- PPU \$0000-\$1FFF: 8 KB switchable CHR bank
+- PPU \$0000-\$1FFF: 8K switchable CHR bank
 
 ## CHR mode 1
 
-- PPU \$0000-\$0FFF: 4 KB switchable CHR bank
-- PPU \$1000-\$1FFF: 4 KB switchable CHR bank
+- PPU \$0000-\$0FFF: 4K switchable CHR bank
+- PPU \$1000-\$1FFF: 4K switchable CHR bank
 
 ## CHR mode 2
 
-- PPU \$0000-\$07FF: 2 KB switchable CHR bank
-- PPU \$0800-\$0FFF: 2 KB switchable CHR bank
-- PPU \$1000-\$17FF: 2 KB switchable CHR bank
-- PPU \$1800-\$1FFF: 2 KB switchable CHR bank
+- PPU \$0000-\$07FF: 2K switchable CHR bank
+- PPU \$0800-\$0FFF: 2K switchable CHR bank
+- PPU \$1000-\$17FF: 2K switchable CHR bank
+- PPU \$1800-\$1FFF: 2K switchable CHR bank
 
 ## CHR mode 3
 
-- PPU \$0000-\$03FF: 1 KB switchable CHR bank
-- PPU \$0400-\$07FF: 1 KB switchable CHR bank
-- PPU \$0800-\$0BFF: 1 KB switchable CHR bank
-- PPU \$0C00-\$0FFF: 1 KB switchable CHR bank
-- PPU \$1000-\$13FF: 1 KB switchable CHR bank
-- PPU \$1400-\$17FF: 1 KB switchable CHR bank
-- PPU \$1800-\$1BFF: 1 KB switchable CHR bank
-- PPU \$1C00-\$1FFF: 1 KB switchable CHR bank
+- PPU \$0000-\$03FF: 1K switchable CHR bank
+- PPU \$0400-\$07FF: 1K switchable CHR bank
+- PPU \$0800-\$0BFF: 1K switchable CHR bank
+- PPU \$0C00-\$0FFF: 1K switchable CHR bank
+- PPU \$1000-\$13FF: 1K switchable CHR bank
+- PPU \$1400-\$17FF: 1K switchable CHR bank
+- PPU \$1800-\$1BFF: 1K switchable CHR bank
+- PPU \$1C00-\$1FFF: 1K switchable CHR bank
 
 ## CHR mode 4
 
@@ -395,7 +395,7 @@ CCSW .BBB
             00: CHR-ROM
             01: CHR-RAM
             10: FPGA-RAM (fixed 4K mapping; \$0000-\$0FFF mirrored at \$1000-\$1FFF, banking settings are ignored)
-            11: CIRAM (fixed 2KB mapping; \$0000–\$07FF is mirrored at \$0800–\$0FFF, \$1000–\$17FF, and \$1800–\$1FFF; CHR banking mode and bank registers are ignored)
+            11: CIRAM (fixed 2K mapping; \$0000–\$07FF is mirrored at \$0800–\$0FFF, \$1000–\$17FF, and \$1800–\$1FFF; CHR banking mode and bank registers are ignored)
 
 Note: when using 1K and 512B CHR banking modes with 512K (or more) CHR-ROM,
       you also need to update the CHR bank upper bits using the appropriate registers (\$4130-\$413F)
@@ -412,7 +412,7 @@ Note: when using 1K and 512B CHR banking modes with 512K (or more) CHR-ROM,
 ```
 
 When using Background Extended Mode, you can address up to 16384 tiles.  
-This registers is used to select a 256K CHR offset for every tiles.
+This register is used to select a 256K CHR offset for every tile.
 
 ### Nametables bank (\$4126-\$4129, write-only)
 
@@ -480,42 +480,42 @@ Extended byte format:
 ---- ----
 AABB BBBB
 |||| ||||
-||++-++++- Select 4 KB CHR bank to use with specified tile (Background Extended Mode)
+||++-++++- Select 4K CHR bank to use with specified tile (Background Extended Mode)
 ++-------- Select palette to use with specified tile (Attribute Extended Mode)
 ```
 
 In Background extended mode, CHR banking behaves differently than normal when fetching tiles from pattern tables:
 
 - CHR banking mode (register \$4120) is ignored but not CHR source (register \$4120)
-- CHR banks are always 4KB in this mode
+- CHR banks are always 4K in this mode
 - The values of the CHR banking registers \$4130-\$414F are also ignored
-- Bits 0-5 specified above are used for selecting a 4KB CHR bank on a per-tile basis
-- Bits 0-4 of register \$4121 are used for selecting a 256K CHR offset for every tiles
+- Bits 0-5 specified above are used for selecting a 4K CHR bank on a per-tile basis
+- Bits 0-4 of register \$4121 are used for selecting a 256K CHR offset for every tile
 
 #### Chip selector
 
-| Chip selector (CC) | Value | Notes                                                                           |
-| ------------------ | ----- | ------------------------------------------------------------------------------- |
-| CIRAM              | %00   | Only the lower bit of the corresponding nametable bank register is used         |
-|                    |       | to address either one or the other nametable provided by the console.           |
-|                    |       |                                                                                 |
-| CHR-RAM            | %01   | Corresponding nametable bank register is used to address 1KB blocks of CHR-RAM  |
-|                    |       | Depending on the CHR-RAM size, not all bits will be used.                       |
-|                    |       |                                                                                 |
-| FPGA-RAM           | %10   | Only the two lower bits of the corresponding nametable bank register are used   |
-|                    |       | to address one of the 4KB of FPGA-RAM.                                          |
-|                    |       | Those 4KB of FPGA-RAM can also be accessed by the CPU at \$5000-\$5FFF (bank 0) |
-|                    |       | This means that you can update the nametable during rendering.                  |
-|                    |       | /!\ Using FPGA-RAM as nametable **and** pattern table is not a good idea.       |
-|                    |       | /!\ Using FPGA-RAM as nametable **and** as Extended Mode data can be done       |
-|                    |       | under certain circumstances:                                                    |
-|                    |       | - when using FPGA-RAM 1st and/or 2nd 1K bank as nametables, you can only        |
-|                    |       | use 3rd and 4th 1K bank of FPGA-RAM as Extended Mode data.                      |
-|                    |       | - when using FPGA-RAM 3rd and/or 4th 1K bank as nametables, you can only        |
-|                    |       | use 1st and 2nd 1K bank of FPGA-RAM as Extended Mode data.                      |
-|                    |       |                                                                                 |
-| CHR-ROM            | %11   | Corresponding nametable bank register is used to address 1KB blocks of CHR-ROM  |
-|                    |       | Depending on the CHR-ROM size, not all bits will be used                        |
+| Chip selector (CC) | Value | Notes                                                                             |
+| ------------------ | ----- | --------------------------------------------------------------------------------- |
+| CIRAM              | %00   | Only the lower bit of the corresponding nametable bank register is used           |
+|                    |       | to address either one or the other nametable provided by the console.             |
+|                    |       |                                                                                   |
+| CHR-RAM            | %01   | Corresponding nametable bank register is used to address 1K blocks of CHR-RAM     |
+|                    |       | Depending on the CHR-RAM size, not all bits will be used.                         |
+|                    |       |                                                                                   |
+| FPGA-RAM           | %10   | Only the two lower bits of the corresponding nametable bank register are used     |
+|                    |       | to address one of the four 1K blocks of FPGA-RAM.                                 |
+|                    |       | This 4K FPGA-RAM region can also be accessed by the CPU at \$5000-\$5FFF (bank 0) |
+|                    |       | This means that you can update the nametable during rendering.                    |
+|                    |       | /!\ Using FPGA-RAM as nametable **and** pattern table is not a good idea.         |
+|                    |       | /!\ Using FPGA-RAM as nametable **and** as Extended Mode data can be done         |
+|                    |       | under certain circumstances:                                                      |
+|                    |       | - when using FPGA-RAM 1st and/or 2nd 1K bank as nametables, you can only          |
+|                    |       | use 3rd and 4th 1K bank of FPGA-RAM as Extended Mode data.                        |
+|                    |       | - when using FPGA-RAM 3rd and/or 4th 1K bank as nametables, you can only          |
+|                    |       | use 1st and 2nd 1K bank of FPGA-RAM as Extended Mode data.                        |
+|                    |       |                                                                                   |
+| CHR-ROM            | %11   | Corresponding nametable bank register is used to address 1K blocks of CHR-ROM     |
+|                    |       | Depending on the CHR-ROM size, not all bits will be used                          |
 
 #### Nametables mirroring
 
@@ -640,15 +640,15 @@ LLLL LLLL
 In Sprite Extended Mode, CHR banking behaves differently than normal when fetching tiles from pattern tables:
 
 - CHR banking mode (register \$4120) is ignored but CHR source is not (register \$4120)
-- CHR bank size is fixed in this mode (4KB or 8KB depending on sprite size)
+- CHR bank size is fixed in this mode (4K or 8K depending on sprite size)
 - The values of the CHR banking registers \$4130-\$414F are also ignored
 - Registers \$4200-\$423F specify the CHR bank lower bits for each sprite giving the possibility to address 65536 sprites
 - Register \$4240 specifies the CHR bank upper bits for all sprites
 
 | Sprite size | CHR bank size | CHR bank upper bits (`$4240`) | CHR bank upper bits used |
 | ----------- | ------------: | ----------------------------: | ------------------------ |
-| 8×8         |         4 Kio |                    1 MiB step | Bits 0–2                 |
-| 8×16        |         8 Kio |                    2 MiB step | Bits 0–1                 |
+| 8×8         |            4K |                       1M step | Bits 0–2                 |
+| 8×16        |            8K |                       2M step | Bits 0–1                 |
 
 Sprite Extended Mode requires the mapper to track each sprite's Y position so it can select the corresponding CHR bank during rendering.
 
@@ -1075,10 +1075,10 @@ The FPGA-RAM auto reader/writer allows you to access the FPGA-RAM without the ne
 
 First you set the start address, then you set the increment value that will be added to the address after each read or write, and finally you read or write through one register.
 
-This mimics how the PPU registers \$2006 and \$2007 work and allow you to do faster updates when using the FPGA-RAM as nametables or pattern tables.
-Since the FPGA-RAM is also used to store incoming and outcoming messages for the ESP / Wi-Fi chip, you can also use the auto reader/writer to read/write messages a bit faster.
+This mimics how the PPU registers \$2006 and \$2007 work and allows you to do faster updates when using the FPGA-RAM as nametables or pattern tables.
+Since the FPGA-RAM is also used to store incoming and outgoing messages for the ESP / Wi-Fi chip, you can also use the auto reader/writer to read/write messages a bit faster.
 
-The auto reader/writer address should be in the \$0000-\$1FFF range, which allows you to address the whole 8KB of FPGA-RAM.
+The auto reader/writer address should be in the \$0000-\$1FFF range, which allows you to address the whole 8K of FPGA-RAM.
 
 ### FPGA-RAM hi address (\$415C, write-only)
 
@@ -1383,8 +1383,8 @@ This does not reset the ESP or guarantee delivery of an interrupted message.
 
 ### RX - Reception (\$4191, read/write)
 
-Writing any value to this register acknowledge the last received message and set the bit 7 of the register to 0.  
-The bit 7 will be set to 1 again when a new message if available.
+Writing any value to this register acknowledges the last received message and sets the bit 7 of the register to 0.  
+The bit 7 will be set to 1 again when a new message is available.
 
 Reading this register will return the following byte:
 
@@ -1399,7 +1399,7 @@ DR.. ....
           If the I flag of the ESP configuration register (\$4190) is set, then the NES IRQ will be triggered
 ```
 
-### TX - Transimission (\$4192, read/write)
+### TX - Transmission (\$4192, read/write)
 
 Writing any value to this register sends the message currently stored in FPGA-RAM and sets the bit 7 of the register to 0.  
 The bit 7 will be set to 1 again when the message is sent.
@@ -1603,9 +1603,9 @@ Do not change this register while a transmission request is pending or active.
 | \$4280        |            |   X    | OAM slow update                                                         |
 | \$4282        |            |   X    | OAM ext update                                                          |
 |               |            |        | **MEMORY MAPPING**                                                      |
-| \$4800-\$4FFF |            |        | Last 2K of FPRA-RAM                                                     |
-| \$5000-\$5FFF |            |        | Switchable 4K of FPRA-RAM                                               |
+| \$4800-\$4FFF |            |        | Last 2K of FPGA-RAM                                                     |
+| \$5000-\$5FFF |            |        | Switchable 4K of FPGA-RAM                                               |
 | \$6000-\$7FFF |            |        | Switchable 4K or 8K depending on the PRG-RAM banking mode               |
-|               |            |        | Can be assigned to PRG-RAM or PRG-ROM or FPRA-RAM                       |
+|               |            |        | Can be assigned to PRG-RAM or PRG-ROM or FPGA-RAM                       |
 | \$8000-\$FFFF |            |        | Switchable 4K or 8K or 16K or 32K depending on the PRG-ROM banking mode |
 |               |            |        | Can be assigned to PRG-RAM or PRG-ROM                                   |

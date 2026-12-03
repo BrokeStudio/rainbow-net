@@ -25,7 +25,7 @@ TOESP_ESP_RESTART                     EQU 8   ; Restart ESP
 TOESP_WIFI_GET_STATUS                 EQU 9   ; Get Wi-Fi connection status
 TOESP_WIFI_GET_SSID                   EQU 10  ; Get Wi-Fi network SSID
 TOESP_WIFI_GET_IP_ADDRESS             EQU 11  ; Get Wi-Fi IP address
-TOESP_WIFI_GET_MAC_ADDRESS            EQU 59  ; Get Wi-Fi mac address
+TOESP_WIFI_GET_MAC_ADDRESS            EQU 59  ; Get Wi-Fi MAC address
 TOESP_WIFI_GET_CONFIG                 EQU 12  ; Get Wi-Fi station / Access Point / Web Server config
 TOESP_WIFI_SET_CONFIG                 EQU 13  ; Set Wi-Fi station / Access Point / Web Server config
 TOESP_WIFI_CONNECT                    EQU 60  ; Connect to Wi-Fi if possible
@@ -104,7 +104,7 @@ FROMESP_ESP_FACTORY_RESET             EQU 3   ; See ESP_FACTORY_RESET_RES consta
 FROMESP_WIFI_STATUS                   EQU 4   ; Return Wi-Fi connection status
 FROMESP_SSID                          EQU 5   ; Return Wi-Fi / Access Point SSID
 FROMESP_IP_ADDRESS                    EQU 6   ; Return Wi-Fi / Access Point IP address
-FROMESP_MAC_ADDRESS                   EQU 28  ; Return Wi-Fi mac address
+FROMESP_MAC_ADDRESS                   EQU 28  ; Return Wi-Fi MAC address
 FROMESP_WIFI_CONFIG                   EQU 7   ; Return Wi-Fi station / Access Point / Web Server status
 
 ; PING CMDS

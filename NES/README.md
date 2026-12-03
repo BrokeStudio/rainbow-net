@@ -27,11 +27,12 @@ If you want to try this mapper, here are some resources:
 - a [rainbow NES boiler plate](https://github.com/BrokeStudio/rainbow-nes-boiler-plate) (using cc65 suite)
 - the above documentation
 - there's also a [chat demo](https://github.com/BrokeStudio/rainbow-chat) available
+- [Rainbow Tool Box](https://github.com/BrokeStudio/RainbowToolBox) for creating file system images and Rainbow patch files
 
 # Notes
 
 - [official MesenCE](https://github.com/nesdev-org/MesenCE) already supports the Rainbow mapper, minus the Wi-Fi feature
-- [custom MesenCE](https://github.com/BrokeStudio/MesenCE/) supports the Rainbow mapper, including the Wi-Fi feature (but doesn't support secured TCP protocol)
+- [custom MesenCE](https://github.com/BrokeStudio/MesenCE/) supports the Rainbow mapper, including the Wi-Fi feature (but doesn't support secure TCP connections)
 - [custom FCEUX](https://github.com/BrokeStudio/fceux) version hasn't been updated for a long time and is not up to date with the latest mapper features
 
 # Contact

@@ -18,7 +18,7 @@ Please read [S29GL064S datasheet](<https://www.infineon.com/dgdl/Infineon-S29GL0
 
 There is no need to initialize the PRG banks in any specific way to perform erase/program actions, except for the destination bank of course.
 
-For example purpose, we will be using PRG mode 3 (4 x 8K banks), and use bank at \$8000-\$9FFF as our destination bank.
+For this example, we will be using PRG mode 3 (4 x 8K banks), and use bank at \$8000-\$9FFF as our destination bank.
 
 ```
 ; set PRG mode 3

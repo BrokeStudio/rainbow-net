@@ -26,7 +26,7 @@ TX_ADD    = $4194
   WIFI_GET_STATUS = 9                   ; Get Wi-Fi connection status
   WIFI_GET_SSID = 10                    ; Get Wi-Fi network SSID
   WIFI_GET_IP_ADDRESS = 11              ; Get Wi-Fi IP address
-  WIFI_GET_MAC_ADDRESS = 59             ; Get Wi-Fi mac address
+  WIFI_GET_MAC_ADDRESS = 59             ; Get Wi-Fi MAC address
   WIFI_GET_CONFIG = 12                  ; Get Wi-Fi station / Access Point / Web Server config
   WIFI_SET_CONFIG = 13                  ; Set Wi-Fi station / Access Point / Web Server config
   WIFI_CONNECT = 60                     ; Connect to Wi-Fi if possible
@@ -108,7 +108,7 @@ TX_ADD    = $4194
   WIFI_STATUS = 4                   ; Return Wi-Fi connection status
   SSID = 5                          ; Return Wi-Fi / Access Point SSID
   IP_ADDRESS = 6                    ; Return Wi-Fi / Access Point IP address
-  MAC_ADDRESS = 28                  ; Return Wi-Fi mac address
+  MAC_ADDRESS = 28                  ; Return Wi-Fi MAC address
   WIFI_CONFIG = 7                   ; Return Wi-Fi station / Access Point / Web Server status
 
 ; PING CMDS

@@ -180,7 +180,7 @@
 
   RNBW_getWifiStatus:
 
-    ; ask for wifi status
+    ; ask for Wi-Fi status
     lda #1
     sta RNBW_BUF_OUT+0
     lda #TOESP_WIFI_GET_STATUS
@@ -197,7 +197,7 @@
     bit RNBW_RX
     bpl -
 
-    ; return wifi status in A
+    ; return Wi-Fi status in A
     lda RNBW_BUF_IN+2
 
     ; acknowledge answer

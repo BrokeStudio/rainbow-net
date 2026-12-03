@@ -125,7 +125,7 @@ MAP_WINDOW_Y_END        = $4173
 MAP_WINDOW_X_SCROLL     = $4174
 MAP_WINDOW_Y_SCROLL     = $4175
 
-; ESP / WiFi
+; ESP / Wi-Fi
 MAP_RNBW_CONFIG         = $4190
 MAP_RNBW_RX             = $4191
 MAP_RNBW_TX             = $4192

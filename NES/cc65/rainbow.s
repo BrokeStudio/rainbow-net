@@ -221,7 +221,7 @@
 
   .proc RNBW_getWifiStatus
 
-    ; ask for wifi status
+    ; ask for Wi-Fi status
     lda #1
     sta BUF_OUT+0
     lda #TO_ESP::WIFI_GET_STATUS
@@ -238,7 +238,7 @@
     bit RX
     bpl :-
 
-    ; return wifi status in A
+    ; return Wi-Fi status in A
     lda BUF_IN+2
 
     ; acknowledge answer

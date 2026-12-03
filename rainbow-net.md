@@ -1,32 +1,11 @@
 # Rainbow Net documentation
 
-> **Disclaimer**
->
-> This document and the project are still WIP and are subject to modifications.  
-> &nbsp;
+Rainbow Net is the communication protocol used between a console and the Wi-Fi module embedded in a Rainbow cartridge. This document specifies its message format, commands, and file operations. For an introduction to the project, see the [README](README.md).
 
-## Credits
-
-The Rainbow Net project is developed by [Antoine Gohin / Broke Studio](https://twitter.com/Broke_Studio).
-
-Special thanks to :
-
-- [Paul](https://twitter.com/InfiniteNesLive) / [InfiniteNesLives](http://www.infiniteneslives.com) for taking time to explain me lots of NES specific hardware stuff
-- Christian Gohin, my father, who helped me designing the first prototype board and fixing hardware issues
-- [Sylvain Gadrat](https://sgadrat.itch.io/super-tilt-bro) aka [RogerBidon](https://twitter.com/RogerBidon) for helping me update [FCEUX](http://www.fceux.com) to emulate the Rainbow mapper
-- [Margarita Gadrat](http://www.margarita-gadrat.com) for the Rainbow Net logo
-- The NES Wi-Fi Club (cheers guys 😊)
-- [NESdev](http://www.nesdev.com) community
-- [Zeta](https://bsky.app/profile/zeta0134.bsky.social) for helping me testing the Rainbow NES mapper features with his great game Tactus and for helping me with some Verilog code
-- Ludy, my wife, for the endless support ❤
-
-## Table of content
+## Table of contents
 
 - [Rainbow Net documentation](#rainbow-net-documentation)
-  - [Credits](#credits)
-  - [Table of content](#table-of-content)
-  - [What is Rainbow Net?](#what-is-rainbow-net)
-  - [Why 'Rainbow'?](#why-rainbow)
+  - [Table of contents](#table-of-contents)
   - [Message format](#message-format)
   - [Code example](#code-example)
   - [SD Card Partitioning](#sd-card-partitioning)
@@ -106,23 +85,9 @@ Special thanks to :
 
 ---
 
-## What is Rainbow Net?
-
-**Rainbow** is originally a new mapper for the **NES** that allows to connect the console to the Internet.  
-It uses a Wi-Fi chip (**ESP8266**, called **ESP** in this doc) embedded on the cart.  
-As the project progressed, I separated the Wi-Fi "protocol" (the commands in this doc) now called **Rainbow Net** but kept the name **Rainbow** for the mapper, currently developed for the NES but porting it to other platforms is planned.
-
-## Why 'Rainbow'?
-
-There are two reasons for this name.
-
-The first one is because when I was learning Verilog and was playing with my CPLD dev board, I wired it with a lot of colored floating wires as you can see in this [Tweet](https://twitter.com/Broke_Studio/status/1031836021976170497), and it looked a lot like a rainbow.
-
-Second reason is because Kevin Hanley from KHAN games is working on a game called Unicorn for the NES, which is based on an old BBS game called Legend of the Red Dragon, and therefore needs a connection to the outside world to be played online. This project would be a great oppurtunity to help him, and as everyone knows, Unicorns love Rainbows :)
-
 ## Message format
 
-A message is what is send to or received from the ESP and always have the same format, following these rules:
+A message is what is sent to or received from the ESP and always has the same format, following these rules:
 
 - First byte is the message length (number of bytes following this first byte, minimum is 1, maximum is 255, _can't be 0_). A complete message is therefore limited to 256 bytes.
 - Second byte is the command (see [Commands to the ESP](#Commands-to-the-ESP) and [Commands from the ESP](#Commands-from-the-ESP)).
@@ -165,7 +130,7 @@ To restore the card with Rufus:
 | 9 / 0x09  | [WIFI_GET_STATUS](#WIFI_GET_STATUS)                               | Get Wi-Fi connection status                                                           |
 | 10 / 0x0A | [WIFI_GET_SSID](#WIFI_GET_SSID)                                   | Get Wi-Fi network SSID                                                                |
 | 11 / 0x0B | [WIFI_GET_IP_ADDRESS](#WIFI_GET_IP_ADDRESS)                       | Get Wi-Fi IP address                                                                  |
-| 59 / 0x3B | [WIFI_GET_MAC_ADDRESS](#WIFI_GET_MAC_ADDRESS)                     | Get Wi-Fi mac address                                                                 |
+| 59 / 0x3B | [WIFI_GET_MAC_ADDRESS](#WIFI_GET_MAC_ADDRESS)                     | Get Wi-Fi MAC address                                                                 |
 | 12 / 0x0C | [WIFI_GET_CONFIG](#WIFI_GET_CONFIG)                               | Get Wi-Fi / access point / web server config                                          |
 | 13 / 0x0D | [WIFI_SET_CONFIG](#WIFI_SET_CONFIG)                               | Set Wi-Fi / access point / web server config                                          |
 | 60 / 0x3C | [WIFI_CONNECT](#WIFI_CONNECT)                                     | Connect to Wi-Fi if possible                                                          |
@@ -238,7 +203,7 @@ To restore the card with Rufus:
 | 4 / 0x04  | [WIFI_STATUS](#WIFI_GET_STATUS)                                               | Return Wi-Fi connection status                          |
 | 5 / 0x05  | SSID ([WIFI](#WIFI_GET_SSID)/[AP](#AP_GET_SSID))                              | Return Wi-Fi / access point SSID                        |
 | 6 / 0x06  | IP_ADDRESS ([WIFI](#WIFI_GET_IP_ADDRESS)/[AP](#AP_GET_IP_ADDRESS))            | Return Wi-Fi / access point IP address                  |
-| 28 / 0x1C | [MAC_ADDRESS](#WIFI_GET_MAC_ADDRESS)                                          | Return Wi-Fi mac address                                |
+| 28 / 0x1C | [MAC_ADDRESS](#WIFI_GET_MAC_ADDRESS)                                          | Return Wi-Fi MAC address                                |
 | 7 / 0x07  | [WIFI_CONFIG](#WIFI_GET_CONFIG)                                               | Return Wi-Fi station / access point / web server status |
 |           |                                                                               | **PING CMDS**                                           |
 | 29 / 0x1D | [PING_STATUS](#PING_START)                                                    | Return ping status                                      |
@@ -373,7 +338,7 @@ Should be used on startup to make sure that we start with a clean setup.
 
 **Important** do NOT send another message right after sending a BUFFER_CLEAR_RX_TX command. The new message would arrive before the buffers are cleared and would then be lost. However, you can send ESP_GET_STATUS until you get a response, and then read $4100 until $4101.7 is 0.
 
-**Note:** sending a BUFFER_CLEAR_RX_TX at the ROM startup is HIGLY recommended to avoid undefined behaviour if resetting the console in the middle of communication between the console and the ESP.
+**Note:** sending a BUFFER_CLEAR_RX_TX at the ROM startup is HIGHLY recommended to avoid undefined behaviour if resetting the console in the middle of communication between the console and the ESP.
 
 | Byte | Description                                 | Example              |
 | ---- | ------------------------------------------- | -------------------- |
@@ -626,7 +591,7 @@ Returned message will use string format if the output format value is not provid
 
 ### WIFI_GET_MAC_ADDRESS
 
-This command returns the Wi-Fi mac address.  
+This command returns the Wi-Fi MAC address.  
 Returned message will use string format if the output format value is not provided or if provided value is different than 0 or 1.
 
 | Byte    | Description                                                              | Example                |
@@ -642,8 +607,8 @@ Returned message will use string format if the output format value is not provid
 | ---- | ------------------------------------------- | ------------- |
 | 0    | Length of the message (excluding this byte) | `19`          |
 | 1    | Command ID (see commands from ESP)          | `MAC_ADDRESS` |
-| 2    | Mac address string length                   | `17`          |
-| 3    | Mac address string                          | `B`           |
+| 2    | MAC address string length                   | `17`          |
+| 3    | MAC address string                          | `B`           |
 | 4    | ...                                         | `C`           |
 | 5    | ...                                         | `:`           |
 | 6    | ...                                         | `D`           |
@@ -659,7 +624,7 @@ Returned message will use string format if the output format value is not provid
 | 16   | ...                                         | `D`           |
 | 17   | ...                                         | `:`           |
 | 18   | ...                                         | `F`           |
-| 19   | Mac address string                          | `6`           |
+| 19   | MAC address string                          | `6`           |
 
 **Returns (bytes mode):**
 
@@ -667,12 +632,12 @@ Returned message will use string format if the output format value is not provid
 | ---- | ------------------------------------------- | ------------- |
 | 0    | Length of the message (excluding this byte) | `7`           |
 | 1    | Command ID (see commands from ESP)          | `MAC_ADDRESS` |
-| 2    | Mac address high byte                       | `0xBC`        |
+| 2    | MAC address high byte                       | `0xBC`        |
 | 3    | ...                                         | `0xDD`        |
 | 4    | ...                                         | `0xC2`        |
 | 5    | ...                                         | `0xFD`        |
 | 6    | ...                                         | `0xED`        |
-| 7    | Mac address low byte                        | `0xF6`        |
+| 7    | MAC address low byte                        | `0xF6`        |
 
 [Back to command list](#Commands-overview)
 
@@ -1606,7 +1571,7 @@ This command returns the SSID and password of the requested configuration networ
 The Rainbow Net configuration can hold up to 3 network settings.  
 If the network ID is invalid then the request is ignored.  
 This command registers a network in one of the spots.  
-Current ESP Wi-Fi settings will be reset to take in account modification immediately.  
+Current ESP Wi-Fi settings will be reset to take the change into account immediately.  
 Only one network can be active at a time.
 
 | Byte | Description                                           | Example            |
@@ -1666,7 +1631,7 @@ This command unregister a network by:
 This command sets the active network.  
 If the network ID is invalid then the request is ignored.  
 If the active flag is set to `1`, then it will be set to `0` for other networks.  
-Current ESP Wi-Fi settings will be reset to take in account modification immediately.
+Current ESP Wi-Fi settings will be reset to take the change into account immediately.
 
 | Byte | Description                                   | Example              |
 | ---- | --------------------------------------------- | -------------------- |
